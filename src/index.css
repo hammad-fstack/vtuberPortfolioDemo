@@ -1,0 +1,248 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   THEME CONFIGURATION — Edit these CSS variables to re-skin the entire site
+   ============================================================================ */
+:root {
+  color-scheme: dark;
+
+  /* Core Backgrounds */
+  --color-bg: #07060e;
+  --color-bg-elevated: #0e0c1b;
+  --color-surface: rgba(20, 17, 38, 0.72);
+  --color-surface-strong: rgba(26, 22, 48, 0.9);
+  --color-border: rgba(168, 85, 247, 0.22);
+  --color-border-strong: rgba(236, 72, 153, 0.42);
+
+  /* Text Hierarchy */
+  --color-text: #f5f3ff;
+  --color-text-muted: #b4afd0;
+  --color-text-subtle: #827ba6;
+
+  /* Neon Accent Palette (Purple / Pink / Cyan) */
+  --color-accent-purple: #a855f7;
+  --color-accent-pink: #ec4899;
+  --color-accent-cyan: #22d3ee;
+
+  /* Scrollbar Tokens (High contrast >= 3:1 against track) */
+  --scrollbar-thumb: #8b5cf6;
+  --scrollbar-track: #0d0b18;
+
+  /* Validation Tokens */
+  --color-error: #fb7185;
+  --color-success: #34d399;
+}
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --color-brand-purple: var(--color-accent-purple);
+  --color-brand-pink: var(--color-accent-pink);
+  --color-brand-cyan: var(--color-accent-cyan);
+  --color-canvas: var(--color-bg);
+  --color-canvas-elevated: var(--color-bg-elevated);
+}
+
+/* ============================================================================
+   BASE & TYPOGRAPHY
+   ============================================================================ */
+html {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  scroll-padding-top: 5.5rem;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: thin;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Legacy WebKit scrollbar fallback */
+@supports not (scrollbar-color: auto) {
+  html {
+    scrollbar-width: auto;
+  }
+  html::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  html::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  html::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--color-accent-purple), var(--color-accent-pink));
+    border-radius: 9999px;
+    border: 2px solid var(--scrollbar-track);
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Focus visibility for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-accent-cyan);
+  outline-offset: 3px;
+}
+
+/* ============================================================================
+   NEON GRADIENT & GLASSMORPHISM UTILITIES
+   ============================================================================ */
+.text-neon-gradient {
+  background: linear-gradient(
+    120deg,
+    var(--color-accent-cyan) 0%,
+    var(--color-accent-purple) 48%,
+    var(--color-accent-pink) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-neon-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--color-accent-purple) 0%,
+    var(--color-accent-pink) 55%,
+    var(--color-accent-cyan) 100%
+  );
+}
+
+.glass-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 10px 36px -12px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+.glass-card-hover {
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-border-strong);
+  box-shadow: 0 18px 42px -12px rgba(168, 85, 247, 0.28),
+    0 0 24px -6px rgba(236, 72, 153, 0.2),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Subtle animated ambient gradient mesh */
+@keyframes auroraShift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(2%, -2%, 0) scale(1.06);
+    opacity: 0.65;
+  }
+}
+
+.ambient-orb {
+  animation: auroraShift 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-orb {
+    animation: none;
+  }
+}
+
+/* ============================================================================
+   SCROLLSPY NAVIGATION (IntersectionObserver + aria-current)
+   ============================================================================ */
+.nav-scrollspy a.target-current,
+.nav-scrollspy a[aria-current="true"] {
+  color: #ffffff;
+  background: rgba(168, 85, 247, 0.16);
+  border-color: rgba(34, 211, 238, 0.45);
+}
+
+/* ============================================================================
+   NATIVE MODAL DIALOG LIGHTBOX & SCROLL CONTAINMENT
+   ============================================================================ */
+dialog.vt-dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-width: min(92vw, 56rem);
+  max-height: 90dvh;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 1.25rem;
+  background: #0d0b1a;
+  color: var(--color-text);
+  padding: 0;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.8), 0 0 40px rgba(168, 85, 247, 0.25);
+}
+
+dialog.vt-dialog::backdrop {
+  background: rgba(4, 3, 10, 0.8);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* ============================================================================
+   NATIVE DETAILS / SUMMARY ACCORDION (FAQ)
+   ============================================================================ */
+.vt-accordion details summary {
+  list-style: none;
+}
+
+.vt-accordion details summary::-webkit-details-marker {
+  display: none;
+}
+
+.vt-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.vt-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vt-accordion details::details-content {
+    transition: block-size 0.28s ease-in-out, content-visibility 0.28s ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* ============================================================================
+   FORM VALIDATION (:user-invalid / :user-valid with fallback class support)
+   ============================================================================ */
+.vt-field :is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 1px rgba(251, 113, 133, 0.35);
+}
+
+.vt-field :is(:user-valid, .user-valid-fallback) {
+  border-color: rgba(52, 211, 153, 0.65);
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
